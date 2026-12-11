@@ -1,26 +1,43 @@
+/* If your project is on Tailwind v3, replace the next line with the three @tailwind directives. */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+:root { --canvas:#F7F6F3; --card:#FFFFFF; --ink:#111111; --slate:#5A5A5A; --line:#E2E0DA; }
+html { scroll-behavior:smooth; }
+body { background:var(--canvas); color:var(--ink); font-family:var(--font-sans),Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+.display { letter-spacing:-0.03em; line-height:1.02; font-weight:600; }
+.label { font-family:var(--font-mono),ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--slate); }
+.hair { border-color:var(--line); }
+:focus-visible { outline:2px solid #111; outline-offset:3px; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Utility buttons: sharp rectangles */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:0; padding:.75rem 1.25rem; font-size:.8125rem; font-weight:500; transition:background .2s,color .2s,border-color .2s; cursor:pointer; }
+.btn-dark { background:var(--ink); color:#fff; } .btn-dark:hover { background:#2b2b2b; }
+.btn-line { border:1px solid var(--ink); color:var(--ink); } .btn-line:hover { background:var(--ink); color:#fff; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* CTA buttons: sharp rectangle with an enclosed arrow box */
+.cta { display:inline-flex; align-items:center; gap:14px; padding:6px 6px 6px 16px; border:1px solid transparent; border-radius:0; font-size:13px; font-weight:500; line-height:1; text-align:left; cursor:pointer; transition:background .25s,color .25s; }
+.cta-box { display:grid; place-items:center; width:28px; height:28px; border-radius:0; flex-shrink:0; }
+.cta-box svg { transition:transform .25s cubic-bezier(0.16,1,0.3,1); }
+.cta:hover .cta-box svg { transform:translateX(3px); }
+.cta-dark { background:#111; color:#fff; } .cta-dark .cta-box { background:#fff; color:#111; } .cta-dark:hover { background:#2b2b2b; }
+.cta-light { background:#fff; color:#111; } .cta-light .cta-box { background:#111; color:#fff; } .cta-light:hover { background:#E2E0DA; }
+.cta-outline { border-color:#111; color:#111; background:transparent; } .cta-outline .cta-box { background:#111; color:#fff; } .cta-outline:hover { background:#fff; }
+.cta-full { width:100%; justify-content:space-between; }
+.cta:disabled { opacity:.4; cursor:not-allowed; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Masked line-by-line text reveal (plays once) */
+.rv-w { display:inline-block; vertical-align:top; overflow:hidden; padding:0 .06em .14em 0; margin:0 -.06em -.14em 0; }
+.rv-i { display:inline-block; transform:translateY(calc(105% + .16em)); transition:transform .75s cubic-bezier(0.16,1,0.3,1) var(--d,0s); }
+[data-in] .rv-i { transform:translateY(0); }
+
+/* Brand logo marquee: right-to-left, pauses on hover */
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 80s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  .marquee-track { animation: none; }
+  .rv-i { transform:none; }
 }
