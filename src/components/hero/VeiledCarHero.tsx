@@ -26,11 +26,11 @@ export default function VeiledCarHero() {
   return (
     <section className="relative">
       <div className="px-3 pt-3 md:px-6 md:pt-4">
-        <div className="relative aspect-square overflow-hidden rounded-[24px] bg-[radial-gradient(circle_at_50%_45%,#283140_0%,#1A202B_60%,#12161E_100%)] md:aspect-auto md:h-[82vh]">
+        <div className="relative aspect-[5/4] overflow-hidden rounded-[24px] bg-[radial-gradient(circle_at_50%_45%,#283140_0%,#1A202B_60%,#12161E_100%)] md:aspect-auto md:h-[82vh]">
           <AnimatePresence mode="wait">
             {!unveiled ? (
               <motion.div key="veiled" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: .7 }}>
-                <Image src="/images/veiled-car.jpg" alt="A car covered by a white silk veil in a studio" fill priority sizes="100vw" className="object-contain object-center md:object-cover [mask-image:radial-gradient(ellipse_at_center,#000_55%,transparent_96%)]" />
+                <Image src="/images/veiled-car.jpg" alt="A car covered by a white silk veil in a studio" fill priority sizes="100vw" className="object-contain object-center md:object-cover [mask-image:linear-gradient(to_bottom,transparent,#000_24%,#000_76%,transparent)] md:[mask-image:radial-gradient(ellipse_at_center,#000_55%,transparent_96%)]" />
                 <button onClick={openModal} className="absolute left-1/2 top-[53%] flex md:top-[48%] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 text-white" aria-label="Select Vehicle">
                   <span className="grid h-14 w-14 place-items-center rounded-full border border-white/60 bg-white/20 backdrop-blur-md transition-transform hover:scale-110"><Plus size={24} /></span>
                   <span className="text-sm font-semibold drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">Select Vehicle</span>

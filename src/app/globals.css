@@ -15,7 +15,7 @@ body { background:var(--canvas); color:var(--ink); font-family:var(--font-sans),
 .btn-line { border:1px solid var(--ink); color:var(--ink); } .btn-line:hover { background:var(--ink); color:#fff; }
 
 /* CTA buttons: sharp rectangle with an enclosed arrow box */
-.cta { display:inline-flex; align-items:center; gap:14px; padding:6px 6px 6px 16px; border:1px solid transparent; border-radius:0; font-size:13px; font-weight:500; line-height:1; text-align:left; cursor:pointer; transition:background .25s,color .25s; }
+.cta { display:inline-flex; width:fit-content; align-items:center; gap:14px; padding:6px 6px 6px 16px; border:1px solid transparent; border-radius:0; font-size:13px; font-weight:500; line-height:1; text-align:left; cursor:pointer; transition:background .25s,color .25s; }
 .cta-box { display:grid; place-items:center; width:28px; height:28px; border-radius:0; flex-shrink:0; }
 .cta-box svg { transition:transform .25s cubic-bezier(0.16,1,0.3,1); }
 .cta:hover .cta-box svg { transform:translateX(3px); }
